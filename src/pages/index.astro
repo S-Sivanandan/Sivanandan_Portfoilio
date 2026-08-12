@@ -1,0 +1,243 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Hero from '@/components/Hero.astro';
+import Section from '@/components/Section.astro';
+import PillarDashboard from '@/components/PillarDashboard.astro';
+import Card from '@/components/Card.astro';
+import { getCollection } from 'astro:content';
+
+// Fetch all content from the 3 pillars
+const cosmosContent = await getCollection('cosmos');
+const creativeContent = await getCollection('creative');
+const performanceContent = await getCollection('performance');
+const education = await getCollection('education');
+
+// Sort by date (newest first)
+const sortByDate = (items: any[]) => 
+  items.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const cosmosSorted = sortByDate(cosmosContent);
+const creativeSorted = sortByDate(creativeContent);
+const performanceSorted = sortByDate(performanceContent);
+
+// Bio information
+const bio = {
+  name: 'S. Sivanandan',
+  title: 'Polymathic Researcher & Creator',
+  subtitle: 'Astronomer | Audio Producer | Endurance Athlete',
+  fullBio: 'Incoming Integrated M.Sc. Physics & Astrophysics student at RV University. Polymathic explorer spanning observational astronomy (asteroid discoverer, IAAC honors recipient), creative expression (UNESCO essay winner, digital audio producer), and human performance (national record holder). Integrating rigorous scientific inquiry with artistic vision and physical mastery.',
+  resumeLink: '/resume.pdf'
+};
+---
+
+<Layout title="S. Sivanandan - Polymathic Portfolio" description={bio.fullBio}>
+  <!-- Hero Section -->
+  <Hero
+    name={bio.name}
+    title={bio.subtitle}
+    bio={bio.fullBio}
+    resumeLink={bio.resumeLink}
+  />
+
+  <!-- Pillar Dashboard -->
+  <PillarDashboard
+    cosmosPosts={cosmosSorted}
+    creativePosts={creativeSorted}
+    performancePosts={performanceSorted}
+  />
+
+  <!-- Cosmos & Earth Section -->
+  {cosmosSorted.length > 0 && (
+    <section id="cosmos" class="py-16 sm:py-20 border-t border-dark-700 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <h2 class="text-4xl sm:text-5xl font-bold mb-4">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
+              🔭 Cosmos & Earth
+            </span>
+          </h2>
+          <p class="text-lg text-slate-300 max-w-2xl">
+            Observational astronomy, data analysis, and scientific discovery at the intersection of Earth and cosmos.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {cosmosSorted.map((item) => (
+            <Card
+              title={item.data.title}
+              date={item.data.date}
+              tags={item.data.tags}
+              featured={item.data.featured}
+              href={`/cosmos/${item.slug}`}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Creative Expression Section -->
+  {creativeSorted.length > 0 && (
+    <section id="creative" class="py-16 sm:py-20 border-t border-dark-700 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <h2 class="text-4xl sm:text-5xl font-bold mb-4">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">
+              🎵 Creative Expression
+            </span>
+          </h2>
+          <p class="text-lg text-slate-300 max-w-2xl">
+            Electronic music production, essay writing, and artistic collaboration across mediums.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {creativeSorted.map((item) => (
+            <Card
+              title={item.data.title}
+              date={item.data.date}
+              tags={item.data.tags}
+              featured={item.data.featured}
+              href={`/creative/${item.slug}`}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Human Performance Section -->
+  {performanceSorted.length > 0 && (
+    <section id="performance" class="py-16 sm:py-20 border-t border-dark-700 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <h2 class="text-4xl sm:text-5xl font-bold mb-4">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-500">
+              ⚡ Human Performance
+            </span>
+          </h2>
+          <p class="text-lg text-slate-300 max-w-2xl">
+            Athletic excellence, yoga discipline, and biomechanical mastery in endurance and strength.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {performanceSorted.map((item) => (
+            <Card
+              title={item.data.title}
+              date={item.data.date}
+              tags={item.data.tags}
+              featured={item.data.featured}
+              href={`/performance/${item.slug}`}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Education Section -->
+  <section id="education" class="py-16 sm:py-20 border-t border-dark-700 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section header -->
+      <div class="mb-12">
+        <h2 class="text-4xl sm:text-5xl font-bold mb-4">
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
+            🎓 Education
+          </span>
+        </h2>
+        <p class="text-lg text-slate-300 max-w-2xl">
+          Advanced training in physics and astrophysics with emphasis on observational techniques and computational methods.
+        </p>
+      </div>
+
+      <!-- Education Cards -->
+      <div class="space-y-6">
+        {education.map((edu) => (
+          <div class="relative overflow-hidden rounded-lg bg-dark-800 border border-dark-700 p-8 hover:border-dark-600 transition-all duration-300 hover:-translate-y-1">
+            <div class="relative z-10">
+              <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
+                <div>
+                  <h3 class="text-2xl font-bold text-cyan-300 mb-2">
+                    {edu.data.degree}
+                  </h3>
+                  <p class="text-lg text-slate-300 mb-1">
+                    {edu.data.field}
+                  </p>
+                  <p class="text-slate-400">
+                    {edu.data.institution}
+                  </p>
+                </div>
+                <div class="flex-shrink-0">
+                  <span class={`px-4 py-2 rounded-full text-sm font-semibold border ${
+                    edu.data.status === 'current'
+                      ? 'bg-cyan-500/20 border-cyan-500/40 text-cyan-300'
+                      : 'bg-slate-500/20 border-slate-500/40 text-slate-300'
+                  }`}>
+                    {edu.data.status === 'current' ? 'Currently Pursuing' : 'Completed'}
+                  </span>
+                </div>
+              </div>
+
+              <div class="text-sm text-slate-400 mb-4">
+                {new Intl.DateTimeFormat('en-US', {
+                  year: 'numeric',
+                  month: 'short'
+                }).format(edu.data.startDate)}
+                {' '}-{' '}
+                {edu.data.endDate ? new Intl.DateTimeFormat('en-US', {
+                  year: 'numeric',
+                  month: 'short'
+                }).format(edu.data.endDate) : 'Present'}
+              </div>
+
+              {edu.data.description && (
+                <p class="text-slate-300 mb-4">
+                  {edu.data.description}
+                </p>
+              )}
+
+              {edu.data.coursework && edu.data.coursework.length > 0 && (
+                <div>
+                  <p class="text-sm font-semibold text-slate-300 mb-3">
+                    Key Coursework:
+                  </p>
+                  <div class="flex flex-wrap gap-2">
+                    {edu.data.coursework.map((course) => (
+                      <span key={course} class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-dark-700 text-slate-300 border border-dark-600">
+                        {course}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="py-16 sm:py-20 border-t border-dark-700">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-4xl font-bold mb-6 text-slate-50">
+        Exploring the Intersection of Disciplines
+      </h2>
+      <p class="text-lg text-slate-300 mb-8 max-w-2xl mx-auto">
+        Open to collaboration across astronomy, creative arts, and performance. Interested in interdisciplinary projects, research partnerships, and creative ventures.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a
+          href="mailto:contact@sivanandan.dev"
+          class="px-8 py-3 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold hover:shadow-lg hover:shadow-cyan-500/30 transition-all duration-300 hover:-translate-y-1"
+        >
+          Get in Touch
+        </a>
+        <a
+          href="#"
+          class="px-8 py-3 rounded-lg border-2 border-cyan-400/50 text-cyan-300 font-semibold hover:bg-cyan-400/10 hover:border-cyan-400 transition-all duration-300 hover:-translate-y-1"
+        >
+          View GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

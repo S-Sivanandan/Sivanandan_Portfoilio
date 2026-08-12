@@ -1,0 +1,181 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const performanceItems = await getCollection('performance');
+  return performanceItems.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+interface Props {
+  item: any;
+}
+
+const { item } = Astro.props;
+const { Content } = await item.render();
+
+const dateFormatter = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<Layout title={item.data.title} description={item.data.abstract}>
+  <article class="py-16 sm:py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Navigation breadcrumb -->
+      <div class="mb-8 flex items-center gap-2 text-sm text-slate-400">
+        <a href="/" class="hover:text-emerald-400 transition">Home</a>
+        <span>/</span>
+        <a href="/#performance" class="hover:text-emerald-400 transition">Human Performance</a>
+        <span>/</span>
+        <span class="text-slate-300">{item.data.title}</span>
+      </div>
+
+      <!-- Article header -->
+      <header class="mb-12">
+        <div class="mb-4 flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 capitalize">
+            {item.data.category}
+          </span>
+          {item.data.featured && (
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/20 border border-teal-500/40 text-teal-300">
+              Featured
+            </span>
+          )}
+        </div>
+
+        <h1 class="text-5xl sm:text-6xl font-bold mb-6 text-slate-50">
+          {item.data.title}
+        </h1>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-slate-400">
+          <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fill-rule="evenodd"
+                  d="M6 2a1 1 0 00-1 1v2H4a2 2 0 00-2 2v2h16V7a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v2H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h12a1 1 0 100-2H6z"
+                  clip-rule="evenodd"></path>
+              </svg>
+              <time datetime={item.data.date.toISOString()}>
+                {dateFormatter.format(item.data.date)}
+              </time>
+            </div>
+            {item.data.metric && (
+              <>
+                <span>·</span>
+                <span>{item.data.metric}</span>
+              </>
+            )}
+          </div>
+        </div>
+
+        {item.data.abstract && (
+          <p class="text-xl text-slate-300 mt-6 leading-relaxed border-l-4 border-emerald-400 pl-4">
+            {item.data.abstract}
+          </p>
+        )}
+      </header>
+
+      <!-- Achievement highlight -->
+      {item.data.achievement && (
+        <div class="mb-12 p-6 rounded-lg bg-gradient-to-r from-emerald-500/10 to-teal-500/10 border border-emerald-500/30">
+          <p class="text-sm text-emerald-300 font-semibold mb-2">Achievement</p>
+          <p class="text-2xl font-bold text-emerald-100">{item.data.achievement}</p>
+        </div>
+      )}
+
+      <!-- Tags -->
+      {item.data.tags && item.data.tags.length > 0 && (
+        <div class="mb-12 flex flex-wrap gap-3">
+          {item.data.tags.map((tag: string) => (
+            <span
+              key={tag}
+              class="px-4 py-2 rounded-full bg-dark-800 border border-dark-700 text-slate-300 text-sm hover:border-emerald-400/50 transition"
+            >
+              #{tag}
+            </span>
+          ))}
+        </div>
+      )}
+
+      <!-- Article content -->
+      <div class="prose prose-invert max-w-none mb-12 text-slate-300">
+        <Content />
+      </div>
+
+      <!-- Metadata footer -->
+      <div class="border-t border-dark-700 pt-8">
+        {item.data.certificateLink && (
+          <div class="mb-8">
+            <p class="text-sm text-slate-400 mb-2">Certificate</p>
+            <a
+              href={item.data.certificateLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-2"
+            >
+              View Certificate
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+              </svg>
+            </a>
+          </div>
+        )}
+      </div>
+
+      <!-- Navigation -->
+      <div class="mt-12 pt-8 border-t border-dark-700 flex justify-center">
+        <a
+          href="/#performance"
+          class="px-6 py-3 rounded-lg border-2 border-emerald-400/50 text-emerald-300 font-semibold hover:bg-emerald-400/10 hover:border-emerald-400 transition-all duration-300 flex items-center gap-2"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+          </svg>
+          Back to Human Performance
+        </a>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style is:global>
+  .prose a {
+    @apply text-emerald-400 hover:text-emerald-300 transition;
+  }
+
+  .prose strong {
+    @apply text-slate-100;
+  }
+
+  .prose h2 {
+    @apply text-3xl font-bold text-slate-100 mt-8 mb-4;
+  }
+
+  .prose h3 {
+    @apply text-2xl font-bold text-slate-200 mt-6 mb-3;
+  }
+
+  .prose code {
+    @apply bg-dark-800 px-2 py-1 rounded text-amber-300 font-mono text-sm;
+  }
+
+  .prose pre {
+    @apply bg-dark-800 border border-dark-700 rounded-lg p-4 overflow-x-auto;
+  }
+
+  .prose ul,
+  .prose ol {
+    @apply mb-4 pl-6;
+  }
+
+  .prose li {
+    @apply mb-2;
+  }
+</style>

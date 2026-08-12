@@ -1,0 +1,92 @@
+---
+interface Props {
+  name: string;
+  title: string;
+  bio: string;
+  resumeLink?: string;
+}
+
+const { name, title, bio, resumeLink } = Astro.props;
+---
+
+<section class="relative overflow-hidden py-20 sm:py-28">
+  <!-- Animated background elements -->
+  <div
+    class="absolute inset-0 overflow-hidden pointer-events-none"
+  >
+    <div
+      class="absolute top-0 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl animate-pulse"
+    ></div>
+    <div
+      class="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl animate-pulse"
+      style="animation-delay: 2s;"
+    ></div>
+  </div>
+
+  <!-- Content -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center max-w-3xl mx-auto">
+      <!-- Avatar -->
+      <div class="mb-8 flex justify-center">
+        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-cyan-400 via-blue-500 to-indigo-600 p-1">
+          <div class="w-full h-full rounded-full bg-dark-900 flex items-center justify-center">
+            <span class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
+              SS
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main content -->
+      <h1 class="text-5xl sm:text-6xl font-bold mb-4">
+        <span class="text-slate-50">S. </span>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-600">
+          Sivanandan
+        </span>
+      </h1>
+
+      <h2 class="text-2xl sm:text-3xl font-semibold text-cyan-300 mb-6">
+        {title}
+      </h2>
+
+      <p class="text-lg text-slate-300 leading-relaxed mb-8">
+        {bio}
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row justify-center gap-4 mb-12">
+        <a
+          href="/#research"
+          class="px-8 py-3 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold hover:shadow-lg hover:shadow-cyan-500/30 transition-all duration-300 hover:-translate-y-1"
+        >
+          Explore My Research
+        </a>
+        {resumeLink && (
+          <a
+            href={resumeLink}
+            download
+            class="px-8 py-3 rounded-lg border-2 border-cyan-400/50 text-cyan-300 font-semibold hover:bg-cyan-400/10 hover:border-cyan-400 transition-all duration-300 hover:-translate-y-1"
+          >
+            Download Resume
+          </a>
+        )}
+      </div>
+
+      <!-- Tech Stack -->
+      <div class="inline-block">
+        <p class="text-sm text-slate-400 mb-4">Technical Skills & Tools</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          {
+            ['Python', 'Astrometrica', 'Stellarium', 'Computational Physics', 'Data Analysis', 'AI/Prompt Engineering'].map(
+              (skill) => (
+                <span class="px-4 py-2 rounded-full bg-dark-800 border border-dark-700 text-slate-300 text-sm hover:border-cyan-400/50 transition">
+                  {skill}
+                </span>
+              )
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
